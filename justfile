@@ -1,5 +1,5 @@
 # Run every check the way CI does
-default: fmt-check lint test taplo-check deny gitleaks
+default: fmt-check lint test oxfmt-check deny gitleaks
 
 # Same as default, explicit name for CI
 ci: default
@@ -21,13 +21,13 @@ test:
 	cargo nextest run
 	cargo test --doc
 
-# Format all TOML files in place
-taplo:
-	taplo format
+# Format TOML/YAML/Markdown/JSON files in place
+oxfmt:
+	oxfmt --write .
 
-# Check TOML formatting
-taplo-check:
-	taplo format --check
+# Check TOML/YAML/Markdown/JSON formatting
+oxfmt-check:
+	oxfmt --check .
 
 # Audit dependencies (advisories, licenses, bans, sources)
 deny:

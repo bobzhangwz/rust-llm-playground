@@ -7,7 +7,7 @@
     "gitleaks@latest",
     "cargo-nextest@latest",
     "cargo-deny@latest",
-    "taplo@latest"
+    "oxfmt@latest"
   ],
   "shell": {
     "init_hook": "echo 'devbox: rust playground environment loaded'"

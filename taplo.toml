@@ -1,4 +1,0 @@
-exclude = ["**/.devbox/**", "**/target/**"]
-
-[formatting]
-column-width = 80

@@ -35,8 +35,8 @@ jobs:
       - name: Tests
         run: devbox run -- just test
 
-      - name: TOML formatting
-        run: devbox run -- just taplo-check
+      - name: Config and docs formatting
+        run: devbox run -- just oxfmt-check
 
       - name: Dependency audit
         run: devbox run -- just deny

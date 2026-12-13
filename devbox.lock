@@ -194,6 +194,44 @@
         }
       }
     },
+    "oxfmt@latest": {
+      "last_modified": "2026-12-11T21:24:11Z",
+      "resolved": "github:NixOS/nixpkgs/5845f98838c97f955775009bea141c8e442b692c#oxfmt",
+      "source": "devbox-search",
+      "version": "0.80.0",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/19qj1d6zsfxrvbbsnyn33jak0mnli75w-oxfmt-0.80.0",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/19qj1d6zsfxrvbbsnyn33jak0mnli75w-oxfmt-0.80.0"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/pndr0410kc8c414ls33llb6fpsnlxg4q-oxfmt-0.80.0",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/pndr0410kc8c414ls33llb6fpsnlxg4q-oxfmt-0.80.0"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/k4s08w5whmyxxiqi95z0qdim8ccn6qq8-oxfmt-0.80.0",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/k4s08w5whmyxxiqi95z0qdim8ccn6qq8-oxfmt-0.80.0"
+        }
+      }
+    },
     "pre-commit@latest": {
       "last_modified": "2026-12-11T21:24:11Z",
       "resolved": "github:NixOS/nixpkgs/5845f98838c97f955775009bea141c8e442b692c#pre-commit",
@@ -280,54 +318,6 @@
             }
           ],
           "store_path": "/nix/store/b1l76avb83kpmns75qagycmmhvmhfv9w-rustup-1.29.3"
-        }
-      }
-    },
-    "taplo@latest": {
-      "last_modified": "2026-12-11T21:24:11Z",
-      "resolved": "github:NixOS/nixpkgs/5845f98838c97f955775009bea141c8e442b692c#taplo",
-      "source": "devbox-search",
-      "version": "0.10.0",
-      "systems": {
-        "aarch64-darwin": {
-          "outputs": [
-            {
-              "name": "out",
-              "path": "/nix/store/lbv9r74561vczr0q1xhy812m4ikwmfjj-taplo-0.10.0",
-              "default": true
-            }
-          ],
-          "store_path": "/nix/store/lbv9r74561vczr0q1xhy812m4ikwmfjj-taplo-0.10.0"
-        },
-        "aarch64-linux": {
-          "outputs": [
-            {
-              "name": "out",
-              "path": "/nix/store/zc29pvcaksgpkd0652p3vzycw7fs1awy-taplo-0.10.0",
-              "default": true
-            }
-          ],
-          "store_path": "/nix/store/zc29pvcaksgpkd0652p3vzycw7fs1awy-taplo-0.10.0"
-        },
-        "x86_64-darwin": {
-          "outputs": [
-            {
-              "name": "out",
-              "path": "/nix/store/v9acccjk7yxs9404lf5j0zafl007314q-taplo-0.10.0",
-              "default": true
-            }
-          ],
-          "store_path": "/nix/store/v9acccjk7yxs9404lf5j0zafl007314q-taplo-0.10.0"
-        },
-        "x86_64-linux": {
-          "outputs": [
-            {
-              "name": "out",
-              "path": "/nix/store/i2lwycl2dgq8wbsw75rdd3a0ibz271jq-taplo-0.10.0",
-              "default": true
-            }
-          ],
-          "store_path": "/nix/store/i2lwycl2dgq8wbsw75rdd3a0ibz271jq-taplo-0.10.0"
         }
       }
     }

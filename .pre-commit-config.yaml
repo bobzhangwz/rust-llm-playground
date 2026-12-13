@@ -28,9 +28,9 @@ repos:
         language: system
         pass_filenames: false
 
-      - id: taplo
-        name: taplo format --check
-        entry: taplo format --check
+      - id: oxfmt
+        name: oxfmt --check
+        entry: oxfmt --check .
         language: system
-        files: \.toml$
+        files: \.(toml|md|markdown|ya?ml|json|jsonc)$
         pass_filenames: false

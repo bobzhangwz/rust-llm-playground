@@ -10,27 +10,28 @@ Actions CI.
 
 Cargo workspace with two crates under `crates/`:
 
-| Crate | Kind | Responsibility |
-| --- | --- | --- |
-| `llm-playground-core` | library (`lib.rs`) | Domain logic, unit tests. Reusable by every other crate. |
-| `llm-playground-cli` | binary (`main.rs`) | Thin command-line entry point; integration tests live in `tests/`. |
+| Crate                 | Kind               | Responsibility                                                     |
+| --------------------- | ------------------ | ------------------------------------------------------------------ |
+| `llm-playground-core` | library (`lib.rs`) | Domain logic, unit tests. Reusable by every other crate.           |
+| `llm-playground-cli`  | binary (`main.rs`) | Thin command-line entry point; integration tests live in `tests/`. |
 
 Future LLM crates (client wrappers, agents, servers) are added as new members
 under `crates/` and depend on `llm-playground-core` rather than on the CLI.
 
 ## Tooling
 
-| Tool | Role |
-| --- | --- |
-| [devbox](https://www.jetify.com/devbox) | Pins all development tools (rustup, just, pre-commit, gitleaks, nextest, taplo, cargo-deny) via `devbox.json` |
-| [direnv](https://direnv.net/) | Auto-loads the devbox environment on `cd` (`.envrc`) |
-| [rustup](https://rustup.rs/) | Manages the Rust toolchain; channel pinned in `rust-toolchain.toml` (stable, edition 2024) |
-| [just](https://github.com/casey/just) | Task runner — all common commands live in `justfile` |
-| [pre-commit](https://pre-commit.com/) | Runs gitleaks, fmt, clippy, nextest and taplo on every commit |
-| [gitleaks](https://github.com/gitleaks/gitleaks) | Secret scanning, both pre-commit and in CI |
-| [cargo-nextest](https://nexte.st/) | Test runner |
-| [taplo](https://taplo.tamasfe.dev/) | TOML formatter |
-| [cargo-deny](https://github.com/EmbarkStudios/cargo-deny) | Dependency advisories, licenses and sources |
+| Tool                                                      | Role                                                                                                          |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| [devbox](https://www.jetify.com/devbox)                   | Pins all development tools (rustup, just, pre-commit, gitleaks, nextest, oxfmt, cargo-deny) via `devbox.json` |
+| [direnv](https://direnv.net/)                             | Auto-loads the devbox environment on `cd` (`.envrc`)                                                          |
+| [rustup](https://rustup.rs/)                              | Manages the Rust toolchain; channel pinned in `rust-toolchain.toml` (stable, edition 2024)                    |
+| [just](https://github.com/casey/just)                     | Task runner — all common commands live in `justfile`                                                          |
+| [pre-commit](https://pre-commit.com/)                     | Runs gitleaks, fmt, clippy, nextest and oxfmt on every commit                                                 |
+| [gitleaks](https://github.com/gitleaks/gitleaks)          | Secret scanning, both pre-commit and in CI                                                                    |
+| [cargo-nextest](https://nexte.st/)                        | Test runner                                                                                                   |
+| [oxfmt](https://github.com/oxc-project/oxfmt)             | Formatter for TOML, YAML, Markdown and JSON (`.oxfmtrc.json`)                                                 |
+| [EditorConfig](https://editorconfig.org/)                 | Baseline editor settings (`.editorconfig`): charset, EOL, indentation, final newlines                         |
+| [cargo-deny](https://github.com/EmbarkStudios/cargo-deny) | Dependency advisories, licenses and sources                                                                   |
 
 ## Quick start
 
@@ -56,17 +57,17 @@ Without direnv, prefix any command with `devbox run --`, e.g.
 
 ## Just recipes
 
-| Recipe | What it does |
-| --- | --- |
-| `just` / `just ci` | All checks: fmt, clippy, tests, taplo, cargo-deny, gitleaks |
-| `just fmt` / `just fmt-check` | Format Rust code / verify formatting |
-| `just lint` | Clippy over the whole workspace, warnings as errors |
-| `just test` | Nextest tests plus doc tests |
-| `just taplo` / `just taplo-check` | Format TOML / verify TOML formatting |
-| `just deny` | Dependency audit against the RustSec advisory DB |
-| `just gitleaks` | Scan full git history for secrets |
-| `just hooks` | Install pre-commit hooks |
-| `just run` | Run the CLI crate |
+| Recipe                            | What it does                                                |
+| --------------------------------- | ----------------------------------------------------------- |
+| `just` / `just ci`                | All checks: fmt, clippy, tests, oxfmt, cargo-deny, gitleaks |
+| `just fmt` / `just fmt-check`     | Format Rust code / verify formatting                        |
+| `just lint`                       | Clippy over the whole workspace, warnings as errors         |
+| `just test`                       | Nextest tests plus doc tests                                |
+| `just oxfmt` / `just oxfmt-check` | Format TOML/YAML/Markdown/JSON / verify formatting          |
+| `just deny`                       | Dependency audit against the RustSec advisory DB            |
+| `just gitleaks`                   | Scan full git history for secrets                           |
+| `just hooks`                      | Install pre-commit hooks                                    |
+| `just run`                        | Run the CLI crate                                           |
 
 ## CI
 

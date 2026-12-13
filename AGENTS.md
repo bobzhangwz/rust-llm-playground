@@ -19,7 +19,7 @@ as logic inside the CLI.
 ## Environment
 
 All tools come from devbox (`devbox.json`): rustup, just, pre-commit,
-gitleaks, cargo-nextest, cargo-deny, taplo. direnv (`.envrc`) loads the
+gitleaks, cargo-nextest, cargo-deny, oxfmt. direnv (`.envrc`) loads the
 devbox shell automatically. When running commands in a non-interactive
 context, use `devbox run -- <command>` so the correct toolchain is on PATH.
 Do not assume a system-wide Rust install exists.
@@ -32,7 +32,7 @@ Use the `justfile` recipes instead of calling tools ad hoc:
 
 - `just ci` — the full check suite (what GitHub Actions runs)
 - `just fmt`, `just lint` (clippy `-D warnings`), `just test` (nextest + doc
-  tests), `just taplo-check`, `just deny`, `just gitleaks`
+  tests), `just oxfmt-check`, `just deny`, `just gitleaks`
 
 ## Conventions
 
@@ -41,7 +41,12 @@ Use the `justfile` recipes instead of calling tools ad hoc:
 - Workspace-wide lints are declared in the root `Cargo.toml`
   (`[workspace.lints]`); each crate opts in with `[lints] workspace = true`.
 - Keep `Cargo.lock` committed (the workspace ships a binary).
-- Format TOML with taplo; do not hand-align arrays differently.
+- Format TOML, YAML, Markdown and JSON with oxfmt (`just oxfmt`, config in
+  `.oxfmtrc.json`); do not hand-format files the formatter owns. Rust stays
+  under rustfmt.
+- `.editorconfig` defines the baseline editor settings (charset, LF endings,
+  final newline, indentation). Language formatters take precedence where they
+  apply.
 - Never commit secrets or `.env` files. Gitleaks runs pre-commit on staged
   changes and in CI over full history.
 - Dependency changes must keep `cargo deny check` green (advisories,
