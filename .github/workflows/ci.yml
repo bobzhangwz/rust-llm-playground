@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # Full history so gitleaks can scan every commit
+          fetch-depth: 0
+
+      - name: Install Devbox
+        uses: jetify-com/devbox-install-action@v0.16.0
+        with:
+          enable-cache: true
+
+      - name: Install Rust toolchain
+        run: devbox run -- rustup show
+
+      - name: Rust formatting
+        run: devbox run -- just fmt-check
+
+      - name: Clippy
+        run: devbox run -- just lint
+
+      - name: Tests
+        run: devbox run -- just test
+
+      - name: TOML formatting
+        run: devbox run -- just taplo-check
+
+      - name: Dependency audit
+        run: devbox run -- just deny
+
+      - name: Secret scan
+        run: devbox run -- just gitleaks

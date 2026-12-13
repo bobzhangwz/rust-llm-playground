@@ -1,0 +1,46 @@
+# Run every check the way CI does
+default: fmt-check lint test taplo-check deny gitleaks
+
+# Same as default, explicit name for CI
+ci: default
+
+# Format all Rust code
+fmt:
+	cargo fmt --all
+
+# Check Rust formatting without writing
+fmt-check:
+	cargo fmt --all -- --check
+
+# Clippy lints, warnings are errors
+lint:
+	cargo clippy --workspace --all-targets -- -D warnings
+
+# Run tests (nextest) plus doc tests
+test:
+	cargo nextest run
+	cargo test --doc
+
+# Format all TOML files in place
+taplo:
+	taplo format
+
+# Check TOML formatting
+taplo-check:
+	taplo format --check
+
+# Audit dependencies (advisories, licenses, bans, sources)
+deny:
+	cargo deny check
+
+# Scan full git history for secrets
+gitleaks:
+	gitleaks git --verbose --redact
+
+# Install the pre-commit hooks into .git/hooks
+hooks:
+	pre-commit install
+
+# Run the CLI binary
+run:
+	cargo run -p llm-playground-cli

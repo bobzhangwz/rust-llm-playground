@@ -1,0 +1,18 @@
+[package]
+name = "llm-playground-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "llm-playground-cli"
+path = "src/main.rs"
+
+[dependencies]
+llm-playground-core = { path = "../llm-playground-core", version = "0.1.0" }
+
+[lints]
+workspace = true

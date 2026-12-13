@@ -1,0 +1,15 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/main/.schema/devbox.schema.json",
+  "packages": [
+    "rustup@latest",
+    "just@latest",
+    "pre-commit@latest",
+    "gitleaks@latest",
+    "cargo-nextest@latest",
+    "cargo-deny@latest",
+    "taplo@latest"
+  ],
+  "shell": {
+    "init_hook": "echo 'devbox: rust playground environment loaded'"
+  }
+}

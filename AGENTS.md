@@ -1,0 +1,61 @@
+# AGENTS.md
+
+Guidance for AI coding agents (and humans) working in this repository.
+
+## Project shape
+
+Cargo workspace, Rust **stable**, **edition 2024** (pinned in
+`rust-toolchain.toml`). Two crates:
+
+- `crates/llm-playground-core` — library crate; all reusable/domain logic and
+  unit tests go here (`#[cfg(test)]` modules next to the code).
+- `crates/llm-playground-cli` — binary crate; keep `main.rs` thin, logic
+  belongs in the core crate. End-to-end tests go in `tests/` and exercise the
+  built binary via `CARGO_BIN_EXE_*`.
+
+Add new functionality as additional workspace members under `crates/`, never
+as logic inside the CLI.
+
+## Environment
+
+All tools come from devbox (`devbox.json`): rustup, just, pre-commit,
+gitleaks, cargo-nextest, cargo-deny, taplo. direnv (`.envrc`) loads the
+devbox shell automatically. When running commands in a non-interactive
+context, use `devbox run -- <command>` so the correct toolchain is on PATH.
+Do not assume a system-wide Rust install exists.
+
+First-time setup: `direnv allow` then `just hooks`.
+
+## Commands
+
+Use the `justfile` recipes instead of calling tools ad hoc:
+
+- `just ci` — the full check suite (what GitHub Actions runs)
+- `just fmt`, `just lint` (clippy `-D warnings`), `just test` (nextest + doc
+  tests), `just taplo-check`, `just deny`, `just gitleaks`
+
+## Conventions
+
+- Run `just fmt` and `just lint` before considering a change done; CI treats
+  warnings as errors.
+- Workspace-wide lints are declared in the root `Cargo.toml`
+  (`[workspace.lints]`); each crate opts in with `[lints] workspace = true`.
+- Keep `Cargo.lock` committed (the workspace ships a binary).
+- Format TOML with taplo; do not hand-align arrays differently.
+- Never commit secrets or `.env` files. Gitleaks runs pre-commit on staged
+  changes and in CI over full history.
+- Dependency changes must keep `cargo deny check` green (advisories,
+  licenses, sources).
+- Pre-commit hooks use `language: system` and rely on the devbox/direnv
+  environment — run git commits from a shell where direnv is active (or via
+  `devbox run`).
+
+## CI
+
+Single workflow: `.github/workflows/ci.yml` on `ubuntu-latest`, triggered on
+push to `main` and pull requests. It provisions devbox and runs the same
+`just` recipes as local. A green local `just ci` means a green pipeline.
+
+## License
+
+Dual MIT OR Apache-2.0. New files should not carry a different license.

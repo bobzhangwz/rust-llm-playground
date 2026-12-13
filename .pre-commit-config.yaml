@@ -1,0 +1,36 @@
+repos:
+  # Secret scanning — official gitleaks repo, system variant so it uses the
+  # gitleaks binary provided by devbox (no Go toolchain required)
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks-system
+        pass_filenames: false
+
+  # Rust/TOML checks run against the toolchain provided by devbox + direnv
+  - repo: local
+    hooks:
+      - id: cargo-fmt
+        name: cargo fmt
+        entry: cargo fmt --all -- --check
+        language: system
+        pass_filenames: false
+
+      - id: cargo-clippy
+        name: cargo clippy
+        entry: cargo clippy --workspace --all-targets -- -D warnings
+        language: system
+        pass_filenames: false
+
+      - id: cargo-nextest
+        name: cargo nextest
+        entry: cargo nextest run
+        language: system
+        pass_filenames: false
+
+      - id: taplo
+        name: taplo format --check
+        entry: taplo format --check
+        language: system
+        files: \.toml$
+        pass_filenames: false
