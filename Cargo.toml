@@ -11,6 +11,6 @@ authors = ["The llm-playground Authors"]
 repository = "https://github.com/bobzhangwz/rust-llm-playground"
 
 [workspace.lints.clippy]
-all = "warn"
+all = "deny"
 
 [workspace.dependencies]

@@ -10,6 +10,6 @@
     "oxfmt@latest"
   ],
   "shell": {
-    "init_hook": "echo 'devbox: rust playground environment loaded'"
+    "init_hook": ["just hooks", "echo 'devbox: rust playground environment loaded'"]
   }
 }

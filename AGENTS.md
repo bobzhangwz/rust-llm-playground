@@ -33,13 +33,18 @@ Use the `justfile` recipes instead of calling tools ad hoc:
 - `just ci` — the full check suite (what GitHub Actions runs)
 - `just fmt`, `just lint` (clippy `-D warnings`), `just test` (nextest + doc
   tests), `just oxfmt-check`, `just deny`, `just gitleaks`
+- `just fix` — best-effort auto-remediation: `cargo clippy --fix` (only
+  machine-applicable lints), then `cargo fmt`, then `oxfmt --write`. It never
+  fails on lints it cannot fix; run `just ci` afterwards to see what remains.
 
 ## Conventions
 
 - Run `just fmt` and `just lint` before considering a change done; CI treats
   warnings as errors.
 - Workspace-wide lints are declared in the root `Cargo.toml`
-  (`[workspace.lints]`); each crate opts in with `[lints] workspace = true`.
+  (`[workspace.lints]`, currently `clippy::all = "deny"` — clippy findings are
+  hard errors, not warnings); each crate opts in with
+  `[lints] workspace = true`.
 - Keep `Cargo.lock` committed (the workspace ships a binary).
 - Format TOML, YAML, Markdown and JSON with oxfmt (`just oxfmt`, config in
   `.oxfmtrc.json`); do not hand-format files the formatter owns. Rust stays
@@ -51,9 +56,10 @@ Use the `justfile` recipes instead of calling tools ad hoc:
   changes and in CI over full history.
 - Dependency changes must keep `cargo deny check` green (advisories,
   licenses, sources).
-- Pre-commit hooks use `language: system` and rely on the devbox/direnv
-  environment — run git commits from a shell where direnv is active (or via
-  `devbox run`).
+- Pre-commit hooks use `language: system` and wrap every entry in
+  `devbox run --`, so they pick up the pinned toolchain themselves; only
+  `devbox` needs to be on PATH and an active direnv shell is not required
+  (this keeps commits launched from a GUI working).
 
 ## CI
 

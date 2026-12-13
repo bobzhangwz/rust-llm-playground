@@ -12,6 +12,15 @@ fmt:
 fmt-check:
 	cargo fmt --all -- --check
 
+# Auto-fix everything safely fixable: clippy suggestions, then Rust and
+# TOML/YAML/Markdown/JSON formatting. Best-effort — the leading "-" lets the
+# recipe continue when clippy denies lints it cannot auto-fix; run `just ci`
+# afterwards to see what remains.
+fix:
+	-cargo clippy --fix --workspace --all-targets --allow-dirty --allow-staged
+	cargo fmt --all
+	oxfmt --write .
+
 # Clippy lints, warnings are errors
 lint:
 	cargo clippy --workspace --all-targets -- -D warnings

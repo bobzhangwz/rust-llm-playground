@@ -1,4 +1,8 @@
 repos:
+  # Every entry is wrapped in `devbox run` so the hooks use the project's
+  # pinned toolchain even when direnv has not activated the project profile
+  # (e.g. commits launched from a GUI). devbox itself stays on the ambient PATH.
+
   # Secret scanning — official gitleaks repo, system variant so it uses the
   # gitleaks binary provided by devbox (no Go toolchain required)
   - repo: https://github.com/gitleaks/gitleaks
@@ -6,31 +10,32 @@ repos:
     hooks:
       - id: gitleaks-system
         pass_filenames: false
+        entry: devbox run -- gitleaks git --pre-commit --redact --staged --verbose
 
-  # Rust/TOML checks run against the toolchain provided by devbox + direnv
+  # Rust/TOML checks run against the toolchain provided by devbox
   - repo: local
     hooks:
       - id: cargo-fmt
         name: cargo fmt
-        entry: cargo fmt --all -- --check
+        entry: devbox run -- cargo fmt --all -- --check
         language: system
         pass_filenames: false
 
       - id: cargo-clippy
         name: cargo clippy
-        entry: cargo clippy --workspace --all-targets -- -D warnings
+        entry: devbox run -- cargo clippy --workspace --all-targets -- -D warnings
         language: system
         pass_filenames: false
 
       - id: cargo-nextest
         name: cargo nextest
-        entry: cargo nextest run
+        entry: devbox run -- cargo nextest run
         language: system
         pass_filenames: false
 
       - id: oxfmt
         name: oxfmt --check
-        entry: oxfmt --check .
+        entry: devbox run -- oxfmt --check .
         language: system
         files: \.(toml|md|markdown|ya?ml|json|jsonc)$
         pass_filenames: false

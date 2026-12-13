@@ -61,6 +61,7 @@ Without direnv, prefix any command with `devbox run --`, e.g.
 | --------------------------------- | ----------------------------------------------------------- |
 | `just` / `just ci`                | All checks: fmt, clippy, tests, oxfmt, cargo-deny, gitleaks |
 | `just fmt` / `just fmt-check`     | Format Rust code / verify formatting                        |
+| `just fix`                        | Auto-fix clippy suggestions plus Rust and oxfmt formatting  |
 | `just lint`                       | Clippy over the whole workspace, warnings as errors         |
 | `just test`                       | Nextest tests plus doc tests                                |
 | `just oxfmt` / `just oxfmt-check` | Format TOML/YAML/Markdown/JSON / verify formatting          |
